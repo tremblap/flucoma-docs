@@ -41,6 +41,9 @@ namespace dataset {
 class DataSetClient;
 }
 
+// a shared-object argument that may name either a DataSet or a DataSeries
+struct FluidDataTag;
+
 namespace labelset {
 class LabelSetClient;
 }
@@ -273,6 +276,16 @@ std::string getArgType(SharedClientRef<const dataset::DataSetClient>&)
 std::string getArgType(SharedClientRef<const labelset::LabelSetClient>&)
 {
   return "Input LabelSet";
+}
+
+std::string getArgType(SharedClientRef<FluidDataTag>)
+{
+  return "DataSet or DataSeries";
+}
+
+std::string getArgType(SharedClientRef<const FluidDataTag>&)
+{
+  return "Input DataSet or DataSeries";
 }
 
 std::string getArgType(std::string const&) { return "string"; }
